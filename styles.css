@@ -100,7 +100,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 3px;
 }
 
 .sticker-item:active {
@@ -108,9 +108,9 @@ html, body {
 }
 
 .sticker-item.selected {
-  outline: 2px dashed var(--primary);
-  outline-offset: 4px;
-  background: rgba(79, 109, 245, 0.05);
+  outline: 1.8px dashed var(--primary);
+  outline-offset: 0;
+  background: rgba(79, 109, 245, 0.04);
 }
 
 .sticker-item img,
@@ -142,8 +142,8 @@ html, body {
 }
 
 .sticker-resize-handle {
-  right: -14px;
-  bottom: -14px;
+  right: -12px;
+  bottom: -12px;
   cursor: grab;
 }
 
@@ -152,8 +152,8 @@ html, body {
 }
 
 .sticker-copy-handle {
-  right: -14px;
-  top: -14px;
+  right: -12px;
+  top: -12px;
   cursor: pointer;
 }
 

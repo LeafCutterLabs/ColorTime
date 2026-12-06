@@ -18,87 +18,87 @@
     eraser: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0L21 8a2 2 0 0 1 0 2.8L11.8 20"/><line x1="9" y1="7.2" x2="16.8" y2="15"/></svg>`
   };
 
-  // Simple, flat, gradient-free vector stickers (1–5 flat colors max each)
+  // Simple, flat, gradient-free vector stickers (1–5 flat colors max each, tightly cropped viewBoxes)
   const DEFAULT_STICKERS = [
     {
       name: 'Star',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="32,6 39.6,21.8 57,24.2 44.3,36.4 47.4,53.8 32,45.4 16.6,53.8 19.7,36.4 7,24.2 24.4,21.8" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="6 5 52 50" xmlns="http://www.w3.org/2000/svg"><polygon points="32,6 39.6,21.8 57,24.2 44.3,36.4 47.4,53.8 32,45.4 16.6,53.8 19.7,36.4 7,24.2 24.4,21.8" fill="#FFCA3A"/></svg>`
     },
     {
       name: 'Heart',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 54 C28 50.5 10 38.5 10 24 C10 15.5 16.5 10 23.5 10 C27.8 10 30.8 12.2 32 15 C33.2 12.2 36.2 10 40.5 10 C47.5 10 54 15.5 54 24 C54 38.5 36 50.5 32 54 Z" fill="#FF595E"/></svg>`
+      svg: `<svg viewBox="9 9 46 46" xmlns="http://www.w3.org/2000/svg"><path d="M32 54 C28 50.5 10 38.5 10 24 C10 15.5 16.5 10 23.5 10 C27.8 10 30.8 12.2 32 15 C33.2 12.2 36.2 10 40.5 10 C47.5 10 54 15.5 54 24 C54 38.5 36 50.5 32 54 Z" fill="#FF595E"/></svg>`
     },
     {
       name: 'Sun',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#FF9F1C" stroke-width="5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="18.6" y2="18.6"/><line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="45.4" y2="18.6"/><line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/></g><circle cx="32" cy="32" r="14" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="3 3 58 58" xmlns="http://www.w3.org/2000/svg"><g stroke="#FF9F1C" stroke-width="5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="18.6" y2="18.6"/><line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="45.4" y2="18.6"/><line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/></g><circle cx="32" cy="32" r="14" fill="#FFCA3A"/></svg>`
     },
     {
       name: 'Moon',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M40 12 A20 20 0 1 0 52 46 A16 16 0 1 1 40 12 Z" fill="#FFCA3A"/><circle cx="47" cy="18" r="3.5" fill="#4CC9F0"/><circle cx="54" cy="27" r="2.2" fill="#4CC9F0"/></svg>`
+      svg: `<svg viewBox="11 10 47 43" xmlns="http://www.w3.org/2000/svg"><path d="M40 12 A20 20 0 1 0 52 46 A16 16 0 1 1 40 12 Z" fill="#FFCA3A"/><circle cx="47" cy="18" r="3.5" fill="#4CC9F0"/><circle cx="54" cy="27" r="2.2" fill="#4CC9F0"/></svg>`
     },
     {
       name: 'Cloud',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M18 46 H48 A10 10 0 0 0 49 26.2 A14 14 0 0 0 22.5 22.5 A11 11 0 0 0 18 46 Z" fill="#8ECAE6"/></svg>`
+      svg: `<svg viewBox="6 13 54 34" xmlns="http://www.w3.org/2000/svg"><path d="M18 46 H48 A10 10 0 0 0 49 26.2 A14 14 0 0 0 22.5 22.5 A11 11 0 0 0 18 46 Z" fill="#8ECAE6"/></svg>`
     },
     {
       name: 'Rainbow',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round"><path d="M8 46 A24 24 0 0 1 56 46" stroke="#FF595E" stroke-width="4.5"/><path d="M13 46 A19 19 0 0 1 51 46" stroke="#FFCA3A" stroke-width="4.5"/><path d="M18 46 A14 14 0 0 1 46 46" stroke="#8AC926" stroke-width="4.5"/><path d="M23 46 A9 9 0 0 1 41 46" stroke="#1982C4" stroke-width="4.5"/><path d="M27.5 46 A4.5 4.5 0 0 1 36.5 46" stroke="#6A4C93" stroke-width="4"/></g></svg>`
+      svg: `<svg viewBox="5 19 54 30" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round"><path d="M8 46 A24 24 0 0 1 56 46" stroke="#FF595E" stroke-width="4.5"/><path d="M13 46 A19 19 0 0 1 51 46" stroke="#FFCA3A" stroke-width="4.5"/><path d="M18 46 A14 14 0 0 1 46 46" stroke="#8AC926" stroke-width="4.5"/><path d="M23 46 A9 9 0 0 1 41 46" stroke="#1982C4" stroke-width="4.5"/><path d="M27.5 46 A4.5 4.5 0 0 1 36.5 46" stroke="#6A4C93" stroke-width="4"/></g></svg>`
     },
     {
       name: 'Flower',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="17" r="10" fill="#FF99C8"/><circle cx="46" cy="27" r="10" fill="#FF99C8"/><circle cx="41" cy="44" r="10" fill="#FF99C8"/><circle cx="23" cy="44" r="10" fill="#FF99C8"/><circle cx="18" cy="27" r="10" fill="#FF99C8"/><circle cx="32" cy="32" r="9.5" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="7 6 50 49" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="17" r="10" fill="#FF99C8"/><circle cx="46" cy="27" r="10" fill="#FF99C8"/><circle cx="41" cy="44" r="10" fill="#FF99C8"/><circle cx="23" cy="44" r="10" fill="#FF99C8"/><circle cx="18" cy="27" r="10" fill="#FF99C8"/><circle cx="32" cy="32" r="9.5" fill="#FFCA3A"/></svg>`
     },
     {
       name: 'Butterfly',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="25" rx="13" ry="11" fill="#6A4C93"/><ellipse cx="44" cy="25" rx="13" ry="11" fill="#6A4C93"/><ellipse cx="22" cy="42" rx="10" ry="9" fill="#FF99C8"/><ellipse cx="42" cy="42" rx="10" ry="9" fill="#FF99C8"/><rect x="29" y="18" width="6" height="30" rx="3" fill="#252322"/></svg>`
+      svg: `<svg viewBox="6 13 52 39" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="25" rx="13" ry="11" fill="#6A4C93"/><ellipse cx="44" cy="25" rx="13" ry="11" fill="#6A4C93"/><ellipse cx="22" cy="42" rx="10" ry="9" fill="#FF99C8"/><ellipse cx="42" cy="42" rx="10" ry="9" fill="#FF99C8"/><rect x="29" y="18" width="6" height="30" rx="3" fill="#252322"/></svg>`
     },
     {
       name: 'Crown',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M10 46 L14 20 L25 32 L32 16 L39 32 L50 20 L54 46 Z" fill="#FFCA3A"/><rect x="10" y="45" width="44" height="6" rx="3" fill="#FF9F1C"/><circle cx="21" cy="40" r="3" fill="#1982C4"/><circle cx="32" cy="39" r="3.5" fill="#FF595E"/><circle cx="43" cy="40" r="3" fill="#8AC926"/></svg>`
+      svg: `<svg viewBox="9 15 46 37" xmlns="http://www.w3.org/2000/svg"><path d="M10 46 L14 20 L25 32 L32 16 L39 32 L50 20 L54 46 Z" fill="#FFCA3A"/><rect x="10" y="45" width="44" height="6" rx="3" fill="#FF9F1C"/><circle cx="21" cy="40" r="3" fill="#1982C4"/><circle cx="32" cy="39" r="3.5" fill="#FF595E"/><circle cx="43" cy="40" r="3" fill="#8AC926"/></svg>`
     },
     {
       name: 'Lightning',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="36,6 15,35 30,35 26,58 49,28 34,28" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="14 5 36 54" xmlns="http://www.w3.org/2000/svg"><polygon points="36,6 15,35 30,35 26,58 49,28 34,28" fill="#FFCA3A"/></svg>`
     },
     {
       name: 'Rocket',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="22,38 12,48 22,46" fill="#FF595E"/><polygon points="42,38 52,48 42,46" fill="#FF595E"/><polygon points="27,46 32,58 37,46" fill="#FFCA3A"/><path d="M32 8 C23 17 21 30 23 46 H41 C43 30 41 17 32 8 Z" fill="#D9E2EC"/><path d="M32 8 C27.5 12.5 25.5 16.5 24.5 20 H39.5 C38.5 16.5 36.5 12.5 32 8 Z" fill="#FF595E"/><circle cx="32" cy="30" r="5.5" fill="#1982C4"/></svg>`
+      svg: `<svg viewBox="11 7 42 52" xmlns="http://www.w3.org/2000/svg"><polygon points="22,38 12,48 22,46" fill="#FF595E"/><polygon points="42,38 52,48 42,46" fill="#FF595E"/><polygon points="27,46 32,58 37,46" fill="#FFCA3A"/><path d="M32 8 C23 17 21 30 23 46 H41 C43 30 41 17 32 8 Z" fill="#D9E2EC"/><path d="M32 8 C27.5 12.5 25.5 16.5 24.5 20 H39.5 C38.5 16.5 36.5 12.5 32 8 Z" fill="#FF595E"/><circle cx="32" cy="30" r="5.5" fill="#1982C4"/></svg>`
     },
     {
       name: 'Gem',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="18,14 46,14 56,28 32,54 8,28" fill="#4CC9F0"/><polygon points="18,14 32,28 8,28" fill="#90E0EF"/><polygon points="46,14 56,28 32,28" fill="#1982C4"/><polygon points="32,28 56,28 32,54" fill="#1982C4"/></svg>`
+      svg: `<svg viewBox="7 13 50 42" xmlns="http://www.w3.org/2000/svg"><polygon points="18,14 46,14 56,28 32,54 8,28" fill="#4CC9F0"/><polygon points="18,14 32,28 8,28" fill="#90E0EF"/><polygon points="46,14 56,28 32,28" fill="#1982C4"/><polygon points="32,28 56,28 32,54" fill="#1982C4"/></svg>`
     },
     {
       name: 'Smiley',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="24" fill="#FFCA3A"/><circle cx="23.5" cy="27" r="3" fill="#252322"/><circle cx="40.5" cy="27" r="3" fill="#252322"/><circle cx="17" cy="34" r="3.5" fill="#FF99C8"/><circle cx="47" cy="34" r="3.5" fill="#FF99C8"/><path d="M22 37 Q32 46 42 37" fill="none" stroke="#252322" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="7 7 50 50" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="24" fill="#FFCA3A"/><circle cx="23.5" cy="27" r="3" fill="#252322"/><circle cx="40.5" cy="27" r="3" fill="#252322"/><circle cx="17" cy="34" r="3.5" fill="#FF99C8"/><circle cx="47" cy="34" r="3.5" fill="#FF99C8"/><path d="M22 37 Q32 46 42 37" fill="none" stroke="#252322" stroke-width="3.5" stroke-linecap="round"/></svg>`
     },
     {
       name: 'Paw',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="26" r="6" fill="#8D5524"/><circle cx="26" cy="17" r="6" fill="#8D5524"/><circle cx="38" cy="17" r="6" fill="#8D5524"/><circle cx="48" cy="26" r="6" fill="#8D5524"/><path d="M18 42 C18 33 24 29 32 29 C40 29 46 33 46 42 C46 48 41 51 36 49.5 C33.5 48.8 30.5 48.8 28 49.5 C23 51 18 48 18 42 Z" fill="#8D5524"/></svg>`
+      svg: `<svg viewBox="9 10 46 42" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="26" r="6" fill="#8D5524"/><circle cx="26" cy="17" r="6" fill="#8D5524"/><circle cx="38" cy="17" r="6" fill="#8D5524"/><circle cx="48" cy="26" r="6" fill="#8D5524"/><path d="M18 42 C18 33 24 29 32 29 C40 29 46 33 46 42 C46 48 41 51 36 49.5 C33.5 48.8 30.5 48.8 28 49.5 C23 51 18 48 18 42 Z" fill="#8D5524"/></svg>`
     },
     {
       name: 'Clover',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="20" r="10.5" fill="#8AC926"/><circle cx="20" cy="32" r="10.5" fill="#18A974"/><circle cx="44" cy="32" r="10.5" fill="#18A974"/><path d="M32 34 L32 54" stroke="#18A974" stroke-width="5" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="9 9 46 49" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="20" r="10.5" fill="#8AC926"/><circle cx="20" cy="32" r="10.5" fill="#18A974"/><circle cx="44" cy="32" r="10.5" fill="#18A974"/><path d="M32 34 L32 54" stroke="#18A974" stroke-width="5" stroke-linecap="round"/></svg>`
     },
     {
       name: 'Balloon',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 45 Q28 52 34 58" fill="none" stroke="#252322" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="26" rx="16" ry="19" fill="#FF595E"/><polygon points="28,44 36,44 32,48" fill="#FF595E"/><ellipse cx="25" cy="19" rx="3.5" ry="6" fill="#FF99C8"/></svg>`
+      svg: `<svg viewBox="15 6 34 55" xmlns="http://www.w3.org/2000/svg"><path d="M32 45 Q28 52 34 58" fill="none" stroke="#252322" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="26" rx="16" ry="19" fill="#FF595E"/><polygon points="28,44 36,44 32,48" fill="#FF595E"/><ellipse cx="25" cy="19" rx="3.5" ry="6" fill="#FF99C8"/></svg>`
     },
     {
       name: 'Cupcake',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="16,35 48,35 43,54 21,54" fill="#2EC4B6"/><path d="M13 35 A9 9 0 0 1 22 25 A11 11 0 0 1 42 25 A9 9 0 0 1 51 35 Z" fill="#FF99C8"/><circle cx="32" cy="14" r="5" fill="#FF595E"/><circle cx="24" cy="29" r="2" fill="#FFCA3A"/><circle cx="35" cy="28" r="2" fill="#FFCA3A"/><circle cx="42" cy="31" r="2" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="12 8 40 47" xmlns="http://www.w3.org/2000/svg"><polygon points="16,35 48,35 43,54 21,54" fill="#2EC4B6"/><path d="M13 35 A9 9 0 0 1 22 25 A11 11 0 0 1 42 25 A9 9 0 0 1 51 35 Z" fill="#FF99C8"/><circle cx="32" cy="14" r="5" fill="#FF595E"/><circle cx="24" cy="29" r="2" fill="#FFCA3A"/><circle cx="35" cy="28" r="2" fill="#FFCA3A"/><circle cx="42" cy="31" r="2" fill="#FFCA3A"/></svg>`
     },
     {
       name: 'Music',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M24 44 V16 L50 11 V39" fill="none" stroke="#4361EE" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="45" rx="8" ry="6.5" fill="#4361EE"/><ellipse cx="45" cy="40" rx="8" ry="6.5" fill="#4361EE"/></svg>`
+      svg: `<svg viewBox="10 8 44 45" xmlns="http://www.w3.org/2000/svg"><path d="M24 44 V16 L50 11 V39" fill="none" stroke="#4361EE" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="45" rx="8" ry="6.5" fill="#4361EE"/><ellipse cx="45" cy="40" rx="8" ry="6.5" fill="#4361EE"/></svg>`
     },
     {
       name: 'Bow',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 32 L10 18 C7 24 7 40 10 46 Z" fill="#F72585"/><path d="M32 32 L54 18 C57 24 57 40 54 46 Z" fill="#F72585"/><circle cx="32" cy="32" r="7.5" fill="#FF99C8"/></svg>`
+      svg: `<svg viewBox="6 17 52 30" xmlns="http://www.w3.org/2000/svg"><path d="M32 32 L10 18 C7 24 7 40 10 46 Z" fill="#F72585"/><path d="M32 32 L54 18 C57 24 57 40 54 46 Z" fill="#F72585"/><circle cx="32" cy="32" r="7.5" fill="#FF99C8"/></svg>`
     },
     {
       name: 'Sparkle',
-      svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 6 Q34 28 58 32 Q34 36 32 58 Q30 36 6 32 Q30 28 32 6 Z" fill="#4CC9F0"/><circle cx="50" cy="14" r="4" fill="#FFCA3A"/></svg>`
+      svg: `<svg viewBox="5 5 54 54" xmlns="http://www.w3.org/2000/svg"><path d="M32 6 Q34 28 58 32 Q34 36 32 58 Q30 36 6 32 Q30 28 32 6 Z" fill="#4CC9F0"/><circle cx="50" cy="14" r="4" fill="#FFCA3A"/></svg>`
     }
   ];
 
@@ -1194,19 +1194,39 @@
     });
   }
 
-  function addSticker({ kind, content }) {
+  function getSvgAspect(svgText) {
+    const m = /viewBox="[^"]*?\s+([\d.]+)\s+([\d.]+)"/.exec(svgText);
+    if (m) {
+      const w = parseFloat(m[1]);
+      const h = parseFloat(m[2]);
+      if (w > 0 && h > 0) return w / h;
+    }
+    return 1;
+  }
+
+  function getStickerBox(sticker) {
+    const aspect = sticker.aspect || 1;
+    if (aspect >= 1) {
+      return { w: sticker.size, h: Math.max(24, Math.round(sticker.size / aspect)) };
+    }
+    return { w: Math.max(24, Math.round(sticker.size * aspect)), h: sticker.size };
+  }
+
+  function addSticker({ kind, content, aspect }) {
     const rect = stage.getBoundingClientRect();
     const center = clientToCanvas(rect.left + rect.width / 2, rect.top + rect.height / 2);
     const x = Math.max(40, Math.min(state.canvasWidth - 40, center.x + (Math.random() - 0.5) * 40));
     const y = Math.max(40, Math.min(state.canvasHeight - 40, center.y + (Math.random() - 0.5) * 40));
+    const resolvedAspect = aspect || (kind === 'svg' ? getSvgAspect(content) : 1);
 
     const sticker = {
       id: state.nextStickerId++,
       kind,
       content,
+      aspect: resolvedAspect,
       x: Math.round(x),
       y: Math.round(y),
-      size: Math.round(Math.min(state.canvasWidth, state.canvasHeight) * 0.18),
+      size: Math.round(Math.min(state.canvasWidth, state.canvasHeight) * 0.17),
       rotation: 0
     };
     state.stickers.push(sticker);
@@ -1257,12 +1277,13 @@
     stickerLayer.innerHTML = '';
     state.stickers.forEach((sticker) => {
       const isSelected = sticker.id === state.selectedStickerId;
+      const box = getStickerBox(sticker);
       const el = document.createElement('div');
       el.className = 'sticker-item' + (isSelected ? ' selected' : '');
-      el.style.width = `${sticker.size}px`;
-      el.style.height = `${sticker.size}px`;
-      el.style.left = `${sticker.x - sticker.size / 2}px`;
-      el.style.top = `${sticker.y - sticker.size / 2}px`;
+      el.style.width = `${box.w}px`;
+      el.style.height = `${box.h}px`;
+      el.style.left = `${sticker.x - box.w / 2}px`;
+      el.style.top = `${sticker.y - box.h / 2}px`;
       el.style.transform = `rotate(${sticker.rotation}deg)`;
 
       if (sticker.kind === 'svg') {
@@ -1291,7 +1312,7 @@
         });
         el.appendChild(copyHandle);
 
-        // Bottom-right handle: Hold & drag to resize AND rotate simultaneously
+        // Bottom-right handle: Freeform resize + rotate (with gentle ±4° snap to flat 0°/90°/180°/270°)
         const handle = document.createElement('div');
         handle.className = 'sticker-handle sticker-resize-handle';
         handle.setAttribute('aria-label', 'Drag to resize and rotate sticker');
@@ -1311,6 +1332,7 @@
           const origSize = sticker.size;
           const origRotation = sticker.rotation;
           let changed = false;
+          let wasSnappedFlat = false;
 
           function onTransformMove(moveEvt) {
             const dx = moveEvt.clientX - centerScreen.x;
@@ -1320,16 +1342,26 @@
 
             const nextSize = Math.max(40, Math.min(600, Math.round(origSize * (curDist / startDist))));
             const deltaDeg = ((curAngle - startAngle) * 180) / Math.PI;
-            const nextRotation = Math.round(origRotation + deltaDeg);
+            let nextRotation = Math.round(origRotation + deltaDeg);
+
+            // Soft snap to flat / 90° cardinal angles when within ±4°
+            const nearestCardinal = Math.round(nextRotation / 90) * 90;
+            const isNearCardinal = Math.abs(nextRotation - nearestCardinal) <= 4;
+            if (isNearCardinal) {
+              nextRotation = nearestCardinal;
+              if (!wasSnappedFlat && navigator.vibrate) navigator.vibrate(8);
+            }
+            wasSnappedFlat = isNearCardinal;
 
             if (nextSize !== sticker.size || nextRotation !== sticker.rotation) {
               changed = true;
               sticker.size = nextSize;
               sticker.rotation = nextRotation;
-              el.style.width = `${sticker.size}px`;
-              el.style.height = `${sticker.size}px`;
-              el.style.left = `${sticker.x - sticker.size / 2}px`;
-              el.style.top = `${sticker.y - sticker.size / 2}px`;
+              const nextBox = getStickerBox(sticker);
+              el.style.width = `${nextBox.w}px`;
+              el.style.height = `${nextBox.h}px`;
+              el.style.left = `${sticker.x - nextBox.w / 2}px`;
+              el.style.top = `${sticker.y - nextBox.h / 2}px`;
               el.style.transform = `rotate(${sticker.rotation}deg)`;
             }
           }
@@ -1373,6 +1405,7 @@
         const startY = evt.clientY;
         const origX = sticker.x;
         const origY = sticker.y;
+        const dragBox = getStickerBox(sticker);
         let moved = false;
 
         function onMove(moveEvt) {
@@ -1381,8 +1414,8 @@
           if (Math.abs(dx) > 1 || Math.abs(dy) > 1) moved = true;
           sticker.x = Math.max(0, Math.min(state.canvasWidth, origX + dx));
           sticker.y = Math.max(0, Math.min(state.canvasHeight, origY + dy));
-          el.style.left = `${sticker.x - sticker.size / 2}px`;
-          el.style.top = `${sticker.y - sticker.size / 2}px`;
+          el.style.left = `${sticker.x - dragBox.w / 2}px`;
+          el.style.top = `${sticker.y - dragBox.h / 2}px`;
         }
 
         function onUp() {
@@ -1492,10 +1525,14 @@
     pushHistory();
   });
 
+  // Toolbar rotate buttons snap cleanly to the 15° grid (always hitting exact 0°/90°/180°/270°)
+  const ROTATE_STEP = 15;
+
   document.getElementById('sticker-rotate-left').addEventListener('click', () => {
     const s = getSelectedSticker();
     if (!s) return;
-    s.rotation = (s.rotation - 15) % 360;
+    const snapped = Math.floor((s.rotation - 0.001) / ROTATE_STEP) * ROTATE_STEP;
+    s.rotation = ((snapped % 360) + 360) % 360;
     renderStickers();
     pushHistory();
   });
@@ -1503,7 +1540,8 @@
   document.getElementById('sticker-rotate-right').addEventListener('click', () => {
     const s = getSelectedSticker();
     if (!s) return;
-    s.rotation = (s.rotation + 15) % 360;
+    const snapped = Math.ceil((s.rotation + 0.001) / ROTATE_STEP) * ROTATE_STEP;
+    s.rotation = ((snapped % 360) + 360) % 360;
     renderStickers();
     pushHistory();
   });
@@ -1532,18 +1570,20 @@
     const reader = new FileReader();
     reader.onload = (e) => {
       const dataUrl = e.target.result;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sticker-choice';
-      const img = document.createElement('img');
-      img.src = dataUrl;
-      img.style.width = '78%';
-      img.style.height = '78%';
-      img.style.objectFit = 'contain';
-      btn.appendChild(img);
-      btn.addEventListener('click', () => addSticker({ kind: 'image', content: dataUrl }));
-      stickerGrid.prepend(btn);
-      addSticker({ kind: 'image', content: dataUrl });
+      const probe = new Image();
+      probe.onload = () => {
+        const aspect = (probe.naturalWidth || 1) / (probe.naturalHeight || 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sticker-choice';
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        btn.appendChild(img);
+        btn.addEventListener('click', () => addSticker({ kind: 'image', content: dataUrl, aspect }));
+        stickerGrid.prepend(btn);
+        addSticker({ kind: 'image', content: dataUrl, aspect });
+      };
+      probe.src = dataUrl;
     };
     reader.readAsDataURL(file);
     evt.target.value = '';
