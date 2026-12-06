@@ -65,7 +65,7 @@ html, body {
 .page-frame {
   position: relative;
   background: #ffffff;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .page-frame canvas {
@@ -122,12 +122,10 @@ html, body {
   display: block;
 }
 
-.sticker-resize-handle {
+.sticker-handle {
   position: absolute;
-  right: -13px;
-  bottom: -13px;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #ffffff;
   border: 2px solid var(--primary);
@@ -136,11 +134,31 @@ html, body {
   align-items: center;
   justify-content: center;
   color: var(--primary);
-  cursor: nwse-resize;
   touch-action: none;
   transform: scale(calc(1 / var(--view-scale, 1)));
   transform-origin: center center;
   z-index: 2;
+  padding: 0;
+}
+
+.sticker-resize-handle {
+  right: -14px;
+  bottom: -14px;
+  cursor: grab;
+}
+
+.sticker-resize-handle:active {
+  cursor: grabbing;
+}
+
+.sticker-copy-handle {
+  right: -14px;
+  top: -14px;
+  cursor: pointer;
+}
+
+.sticker-copy-handle:active {
+  background: #eaf0ff;
 }
 
 /* Auto-fade UI chrome smoothly while drawing */

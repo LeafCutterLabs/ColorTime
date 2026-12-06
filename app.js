@@ -119,6 +119,8 @@
   const stickerUpload = document.getElementById('sticker-upload');
 
   const btnMenu = document.getElementById('btn-menu');
+  const floatingTop = document.getElementById('floating-top');
+  const bottomDock = document.getElementById('bottom-dock');
   const btnResetZoom = document.getElementById('btn-reset-zoom');
   const btnUndo = document.getElementById('btn-undo');
   const btnHideUi = document.getElementById('btn-hide-ui');
@@ -265,7 +267,30 @@
     );
   }
 
-  // --- Viewport Fit & Transform (Maximized Image Area) ---
+  // --- Viewport Fit & Transform (Full Middle Area as Drawable Canvas) ---
+  function getMiddleSafeBounds() {
+    const rect = stage.getBoundingClientRect();
+    let topClear = 62;
+    let bottomClear = 84;
+
+    if (floatingTop) {
+      const topRect = floatingTop.getBoundingClientRect();
+      if (topRect.height > 0) {
+        topClear = Math.max(topClear, Math.ceil(topRect.bottom - rect.top + 8));
+      }
+    }
+    if (bottomDock) {
+      const dockRect = bottomDock.getBoundingClientRect();
+      if (dockRect.height > 0) {
+        bottomClear = Math.max(bottomClear, Math.ceil(rect.bottom - dockRect.top + 10));
+      }
+    }
+
+    const availW = Math.max(200, rect.width);
+    const availH = Math.max(200, rect.height - topClear - bottomClear);
+    return { rect, topClear, bottomClear, availW, availH };
+  }
+
   function applyTransform() {
     canvasTransform.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`;
     pageFrame.style.setProperty('--view-scale', String(view.scale));
@@ -278,15 +303,13 @@
   }
 
   function fitToScreen() {
-    const rect = stage.getBoundingClientRect();
-    const availW = Math.max(200, rect.width);
-    const availH = Math.max(200, rect.height);
+    const { rect, topClear, availW, availH } = getMiddleSafeBounds();
     const scale = Math.min(availW / state.canvasWidth, availH / state.canvasHeight);
 
     view.fitScale = scale;
     view.scale = scale;
     view.fitX = (rect.width - state.canvasWidth * scale) / 2;
-    view.fitY = (rect.height - state.canvasHeight * scale) / 2;
+    view.fitY = topClear + (availH - state.canvasHeight * scale) / 2;
     view.x = view.fitX;
     view.y = view.fitY;
     applyTransform();
@@ -476,16 +499,16 @@
     stickerLayer.style.zIndex = '3';
   }
 
-  function extractLineArt(img, width, height) {
+  function extractLineArt(img, canvasW, canvasH, drawX, drawY, drawW, drawH) {
     const temp = document.createElement('canvas');
-    temp.width = width;
-    temp.height = height;
+    temp.width = canvasW;
+    temp.height = canvasH;
     const tCtx = temp.getContext('2d');
     tCtx.fillStyle = '#ffffff';
-    tCtx.fillRect(0, 0, width, height);
-    tCtx.drawImage(img, 0, 0, width, height);
+    tCtx.fillRect(0, 0, canvasW, canvasH);
+    tCtx.drawImage(img, drawX, drawY, drawW, drawH);
 
-    const src = tCtx.getImageData(0, 0, width, height);
+    const src = tCtx.getImageData(0, 0, canvasW, canvasH);
     const data = src.data;
 
     for (let i = 0; i < data.length; i += 4) {
@@ -510,7 +533,7 @@
       }
     }
 
-    lineCtx.clearRect(0, 0, width, height);
+    lineCtx.clearRect(0, 0, canvasW, canvasH);
     lineCtx.putImageData(src, 0, 0);
   }
 
@@ -526,18 +549,27 @@
   }
 
   function loadImageToStage(img) {
-    const maxDim = 1300;
-    const natW = img.naturalWidth || img.width || 1000;
-    const natH = img.naturalHeight || img.height || 800;
-    const ratio = Math.min(maxDim / natW, maxDim / natH, 1);
-    const width = Math.max(240, Math.round(natW * ratio));
-    const height = Math.max(240, Math.round(natH * ratio));
+    const maxDim = 1400;
+    const { availW, availH } = getMiddleSafeBounds();
+    const viewScale = maxDim / Math.max(availW, availH);
+    const canvasW = Math.max(360, Math.round(availW * viewScale));
+    const canvasH = Math.max(360, Math.round(availH * viewScale));
+
+    // Fit the imported photo completely inside the full middle canvas so nothing is cut off
+    // while leaving the entire middle viewport drawable (even outside the image bounds).
+    const natW = img.naturalWidth || img.width || canvasW;
+    const natH = img.naturalHeight || img.height || canvasH;
+    const imgRatio = Math.min(canvasW / natW, canvasH / natH);
+    const drawW = Math.round(natW * imgRatio);
+    const drawH = Math.round(natH * imgRatio);
+    const drawX = Math.round((canvasW - drawW) / 2);
+    const drawY = Math.round((canvasH - drawH) / 2);
 
     state.sourceImage = img;
-    setupPageDimensions(width, height);
-    paintCtx.clearRect(0, 0, width, height);
+    setupPageDimensions(canvasW, canvasH);
+    paintCtx.clearRect(0, 0, canvasW, canvasH);
 
-    extractLineArt(img, width, height);
+    extractLineArt(img, canvasW, canvasH, drawX, drawY, drawW, drawH);
     updateLineArtLayerOrder();
 
     state.stickers = [];
@@ -1203,6 +1235,24 @@
     renderStickers();
   }
 
+  function duplicateSticker(source) {
+    if (!source) return;
+    const offset = Math.max(28, Math.round(source.size * 0.45));
+    let nextX = source.x + offset;
+    if (nextX > state.canvasWidth - source.size * 0.25) {
+      nextX = Math.max(source.size * 0.25, source.x - offset);
+    }
+    const copy = {
+      ...source,
+      id: state.nextStickerId++,
+      x: Math.round(nextX),
+      y: Math.round(source.y)
+    };
+    state.stickers.push(copy);
+    selectSticker(copy.id);
+    pushHistory();
+  }
+
   function renderStickers() {
     stickerLayer.innerHTML = '';
     state.stickers.forEach((sticker) => {
@@ -1226,54 +1276,81 @@
         el.appendChild(img);
       }
 
-      // Direct corner handle to resize & rotate by dragging on the sticker itself
       if (isSelected) {
+        // Top-right handle: Duplicate sticker with exact same size & rotation
+        const copyHandle = document.createElement('button');
+        copyHandle.type = 'button';
+        copyHandle.className = 'sticker-handle sticker-copy-handle';
+        copyHandle.setAttribute('aria-label', 'Duplicate sticker');
+        copyHandle.title = 'Duplicate';
+        copyHandle.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+        copyHandle.addEventListener('pointerdown', (evt) => {
+          evt.stopPropagation();
+          evt.preventDefault();
+          duplicateSticker(sticker);
+        });
+        el.appendChild(copyHandle);
+
+        // Bottom-right handle: Hold & drag to resize AND rotate simultaneously
         const handle = document.createElement('div');
-        handle.className = 'sticker-resize-handle';
-        handle.setAttribute('aria-label', 'Drag to resize sticker');
-        handle.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+        handle.className = 'sticker-handle sticker-resize-handle';
+        handle.setAttribute('aria-label', 'Drag to resize and rotate sticker');
+        handle.title = 'Drag to resize & rotate';
+        handle.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
 
         handle.addEventListener('pointerdown', (evt) => {
           evt.stopPropagation();
-          handle.setPointerCapture(evt.pointerId);
+          evt.preventDefault();
+          const stageRect = stage.getBoundingClientRect();
           const centerScreen = {
-            x: stage.getBoundingClientRect().left + view.x + sticker.x * view.scale,
-            y: stage.getBoundingClientRect().top + view.y + sticker.y * view.scale
+            x: stageRect.left + view.x + sticker.x * view.scale,
+            y: stageRect.top + view.y + sticker.y * view.scale
           };
           const startDist = Math.max(12, Math.hypot(evt.clientX - centerScreen.x, evt.clientY - centerScreen.y));
+          const startAngle = Math.atan2(evt.clientY - centerScreen.y, evt.clientX - centerScreen.x);
           const origSize = sticker.size;
+          const origRotation = sticker.rotation;
           let changed = false;
 
-          function onResizeMove(moveEvt) {
-            const curDist = Math.max(12, Math.hypot(moveEvt.clientX - centerScreen.x, moveEvt.clientY - centerScreen.y));
+          function onTransformMove(moveEvt) {
+            const dx = moveEvt.clientX - centerScreen.x;
+            const dy = moveEvt.clientY - centerScreen.y;
+            const curDist = Math.max(12, Math.hypot(dx, dy));
+            const curAngle = Math.atan2(dy, dx);
+
             const nextSize = Math.max(40, Math.min(600, Math.round(origSize * (curDist / startDist))));
-            if (nextSize !== sticker.size) {
+            const deltaDeg = ((curAngle - startAngle) * 180) / Math.PI;
+            const nextRotation = Math.round(origRotation + deltaDeg);
+
+            if (nextSize !== sticker.size || nextRotation !== sticker.rotation) {
               changed = true;
               sticker.size = nextSize;
+              sticker.rotation = nextRotation;
               el.style.width = `${sticker.size}px`;
               el.style.height = `${sticker.size}px`;
               el.style.left = `${sticker.x - sticker.size / 2}px`;
               el.style.top = `${sticker.y - sticker.size / 2}px`;
+              el.style.transform = `rotate(${sticker.rotation}deg)`;
             }
           }
 
-          function onResizeUp() {
-            handle.removeEventListener('pointermove', onResizeMove);
-            handle.removeEventListener('pointerup', onResizeUp);
-            handle.removeEventListener('pointercancel', onResizeUp);
+          function onTransformUp() {
+            window.removeEventListener('pointermove', onTransformMove);
+            window.removeEventListener('pointerup', onTransformUp);
+            window.removeEventListener('pointercancel', onTransformUp);
             if (changed) pushHistory();
           }
 
-          handle.addEventListener('pointermove', onResizeMove);
-          handle.addEventListener('pointerup', onResizeUp);
-          handle.addEventListener('pointercancel', onResizeUp);
+          window.addEventListener('pointermove', onTransformMove);
+          window.addEventListener('pointerup', onTransformUp);
+          window.addEventListener('pointercancel', onTransformUp);
         });
 
         el.appendChild(handle);
       }
 
       el.addEventListener('pointerdown', (evt) => {
-        if (evt.target.closest('.sticker-resize-handle')) return;
+        if (evt.target.closest('.sticker-handle')) return;
         evt.stopPropagation();
         closeAllPopovers();
 
@@ -1286,7 +1363,7 @@
         stickerLayer.querySelectorAll('.sticker-item.selected').forEach((other) => {
           if (other !== el) {
             other.classList.remove('selected');
-            other.querySelector('.sticker-resize-handle')?.remove();
+            other.querySelectorAll('.sticker-handle').forEach((h) => h.remove());
           }
         });
         el.classList.add('selected');
@@ -1429,6 +1506,10 @@
     s.rotation = (s.rotation + 15) % 360;
     renderStickers();
     pushHistory();
+  });
+
+  document.getElementById('sticker-duplicate').addEventListener('click', () => {
+    duplicateSticker(getSelectedSticker());
   });
 
   document.getElementById('sticker-delete').addEventListener('click', () => {
