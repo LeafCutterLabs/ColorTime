@@ -1,20 +1,13 @@
 # Color Time
 
-A simple, playful web app for uploading coloring book pages and coloring them in right in the browser.
+A minimal, mobile-first web app for uploading coloring book pages and coloring them in right on your phone or browser.
+
+**Live app:** https://leafcutterlabs.github.io/ColorTime/
 
 ## Features
 
-- **Upload Any Coloring Page** — Drag & drop or pick a PNG, JPG, WebP, or SVG image. Black outlines are automatically separated onto an upper line-art layer so your strokes and fills stay cleanly behind the lines.
-- **Built-in Starter Pages** — Jump right in with built-in coloring pages (Butterfly, Space Rocket, Friendly Dino) or upload your own.
-- **Brushes & Tools** — Marker, Paintbrush, textured Crayon, Watercolor, Sparkle Spray, Paint Bucket (smart flood fill), and Eraser.
-- **Color Palette** — Curated coloring palette plus a custom color picker.
-- **Interactive Stickers** — Add built-in stickers or upload your own PNG/SVG stickers, then move, resize, rotate, or remove them.
-- **Undo / Redo, Zoom, & PNG Export** — Save your finished artwork as a full-resolution PNG.
-
-## Running Locally
-
-Open `index.html` directly in your browser, or run any local static server from this folder:
-
-```bash
-npx serve .
-```
+- **Upload & Auto-Fit** — Upload a coloring page (PNG, JPG, WebP, or SVG). The upload prompt auto-hides immediately and the page auto-scales to fit your screen.
+- **Pinch-to-Zoom & Pan** — Use two fingers to smoothly zoom in/out and pan around detailed areas.
+- **Auto-Hiding UI** — Floating controls softly fade out while you draw, and a one-tap Hide UI button clears the screen completely for clean screenshots.
+- **5 Customizable Color Slots** — Tap to pick a color, or **long-press** (right-click on desktop) any color dot to customize that slot.
+- **Clean Toolset** — Marker, Brush, Crayon, Paint Bucket (smart flood fill), Eraser, Stickers, Undo, and a **Protect Lines** toggle (on by default) that keeps your coloring neatly behind the black outlines.
