@@ -11,11 +11,11 @@
   ];
 
   const TOOL_ICONS = {
-    marker: '🖍️',
-    brush: '🖌️',
-    crayon: '✏️',
-    bucket: '🪣',
-    eraser: '🧽'
+    marker: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    brush: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L11 17l-4-4Z"/><path d="M7 13c-2.2 0-3 1.8-3 3.5C4 18 3 19 2 19c1.5 1.5 4.2 1.8 6 .6 1.2-.8 2-2.1 2-3.6"/></svg>`,
+    crayon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5-9.5 9.5L4 20l1.5-6.5Z"/><line x1="12.5" y1="6.5" x2="17.5" y2="11.5"/><line x1="7.5" y1="11.5" x2="12.5" y2="16.5"/></svg>`,
+    bucket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0Z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M21 16.5c0 1.4-1.1 2.5-2.5 2.5S16 17.9 16 16.5c0-1.6 2.5-4 2.5-4s2.5 2.4 2.5 4Z"/></svg>`,
+    eraser: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0L21 8a2 2 0 0 1 0 2.8L11.8 20"/><line x1="9" y1="7.2" x2="16.8" y2="15"/></svg>`
   };
 
   const DEFAULT_STICKERS = [
@@ -24,70 +24,6 @@
     '🚀', '🦄', '🦕', '🐱', '🐶', '🐾',
     '🧁', '🍦', '🎈', '🎵', '⚡', '💎'
   ];
-
-  const SAMPLE_PAGES = {
-    butterfly: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
-      <rect width="1000" height="800" fill="#ffffff"/>
-      <g fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M475 340 C390 140, 140 120, 145 300 C150 430, 310 445, 470 400 Z"/>
-        <path d="M525 340 C610 140, 860 120, 855 300 C850 430, 690 445, 530 400 Z"/>
-        <path d="M475 415 C320 435, 195 535, 255 645 C310 735, 455 660, 480 515 Z"/>
-        <path d="M525 415 C680 435, 805 535, 745 645 C690 735, 545 660, 520 515 Z"/>
-        <circle cx="290" cy="275" r="62"/><circle cx="710" cy="275" r="62"/>
-        <circle cx="290" cy="275" r="28"/><circle cx="710" cy="275" r="28"/>
-        <circle cx="345" cy="560" r="46"/><circle cx="655" cy="560" r="46"/>
-        <path d="M210 355 C265 345, 340 355, 420 375"/>
-        <path d="M790 355 C735 345, 660 355, 580 375"/>
-        <ellipse cx="500" cy="455" rx="34" ry="155" fill="#ffffff"/>
-        <circle cx="500" cy="265" r="42" fill="#ffffff"/>
-        <line x1="470" y1="395" x2="530" y2="395"/><line x1="467" y1="445" x2="533" y2="445"/>
-        <line x1="468" y1="495" x2="532" y2="495"/><line x1="474" y1="545" x2="526" y2="545"/>
-        <circle cx="485" cy="258" r="5" fill="#111111"/><circle cx="515" cy="258" r="5" fill="#111111"/>
-        <path d="M487 278 Q500 290 513 278"/>
-        <path d="M482 227 C460 155, 415 130, 395 145"/><circle cx="390" cy="148" r="12" fill="#ffffff"/>
-        <path d="M518 227 C540 155, 585 130, 605 145"/><circle cx="610" cy="148" r="12" fill="#ffffff"/>
-      </g>
-    </svg>`,
-
-    rocket: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
-      <rect width="1000" height="800" fill="#ffffff"/>
-      <g fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="185" cy="185" r="72" fill="#ffffff"/>
-        <path d="M90 212 C135 235, 250 205, 285 155"/>
-        <circle cx="820" cy="175" r="65" fill="#ffffff"/>
-        <circle cx="798" cy="158" r="14"/><circle cx="842" cy="195" r="18"/>
-        <polygon points="150,430 164,462 198,465 172,487 180,520 150,502 120,520 128,487 102,465 136,462"/>
-        <polygon points="845,420 859,452 893,455 867,477 875,510 845,492 815,510 823,477 797,455 831,452"/>
-        <path d="M398 445 C320 475, 295 555, 315 625 L412 565 Z" fill="#ffffff"/>
-        <path d="M602 445 C680 475, 705 555, 685 625 L588 565 Z" fill="#ffffff"/>
-        <path d="M435 585 C425 655, 455 715, 500 750 C545 715, 575 655, 565 585 Z" fill="#ffffff"/>
-        <path d="M465 585 C460 635, 478 675, 500 698 C522 675, 540 635, 535 585 Z"/>
-        <path d="M500 95 C415 185, 388 340, 412 585 L588 585 C612 340, 585 185, 500 95 Z" fill="#ffffff"/>
-        <path d="M435 215 Q500 235 565 215"/><path d="M408 530 Q500 545 592 530"/>
-        <circle cx="500" cy="350" r="68" fill="#ffffff"/><circle cx="500" cy="350" r="46"/>
-        <path d="M500 485 L485 610 L515 610 Z" fill="#ffffff"/>
-      </g>
-    </svg>`,
-
-    dino: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
-      <rect width="1000" height="800" fill="#ffffff"/>
-      <g fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 680 Q250 630 520 675 Q780 715 980 660"/>
-        <circle cx="845" cy="145" r="58" fill="#ffffff"/>
-        <path d="M120 190 C90 190, 80 150, 110 140 C115 105, 165 95, 190 120 C225 105, 265 135, 255 168 C275 180, 265 205, 235 205 L130 205 C115 205, 112 195, 120 190 Z"/>
-        <polygon points="365,245 335,205 390,210"/>
-        <polygon points="410,305 370,275 422,268"/>
-        <polygon points="462,360 432,320 488,332"/>
-        <polygon points="535,380 518,332 572,355"/>
-        <polygon points="612,415 612,365 655,400"/>
-        <polygon points="682,470 702,425 724,475"/>
-        <path d="M270 185 C235 185, 210 210, 215 245 C220 282, 260 295, 310 295 C330 355, 345 430, 345 500 C345 555, 365 600, 385 660 L452 660 L452 585 C490 595, 535 595, 575 585 L575 660 L642 660 C650 615, 658 580, 670 555 C740 570, 815 550, 865 495 C805 510, 745 505, 700 475 C655 415, 585 375, 485 375 C440 375, 412 315, 395 250 C385 198, 330 185, 270 185 Z" fill="#ffffff"/>
-        <path d="M350 475 C395 450, 480 455, 550 510 C562 535, 565 560, 560 582 C510 592, 468 590, 442 580 C412 560, 372 530, 350 475 Z"/>
-        <circle cx="485" cy="425" r="24"/><circle cx="575" cy="445" r="30"/><circle cx="645" cy="495" r="20"/>
-        <circle cx="272" cy="228" r="8" fill="#111111"/><path d="M224 260 Q255 280 290 264"/>
-      </g>
-    </svg>`
-  };
 
   // --- DOM Elements ---
   const appShell = document.getElementById('app-shell');
@@ -113,6 +49,7 @@
 
   const menuPopover = document.getElementById('menu-popover');
   const protectLinesCheckbox = document.getElementById('protect-lines');
+  const shakeUndoCheckbox = document.getElementById('shake-undo');
   const btnClear = document.getElementById('btn-clear');
   const btnFit = document.getElementById('btn-fit');
 
@@ -162,6 +99,7 @@
     lastDrawTool: 'marker',
     brushSize: 18,
     protectLines: true,
+    shakeEnabled: false,
     canvasWidth: 1000,
     canvasHeight: 800,
     sourceImage: null,
@@ -171,12 +109,16 @@
     history: [],
     historyIndex: -1,
     maxHistory: 20,
+    // Stroke & gesture state
     isDrawing: false,
     drawingPointerId: null,
     lastPoint: null,
     preStrokeImageData: null,
     strokeStartTime: 0,
     strokeMovedDist: 0,
+    pendingStroke: null,
+    pendingStrokeTimer: null,
+    bucketPending: null,
     chromeFadeTimer: null
   };
 
@@ -190,12 +132,17 @@
     fitY: 0
   };
 
-  // Multi-touch tracking for pinch-to-zoom & pan
+  // Multi-touch gesture tracking
   const activePointers = new Map();
   let pinchState = null;
+  let gestureHadMultiTouch = false;
+  let maxSimultaneousPointers = 0;
+  let multiTouchStartTime = 0;
+  let multiTouchMaxMove = 0;
+  let multiTouchStartOrigins = new Map();
 
   let toastTimer = null;
-  function showToast(msg, ms = 1800) {
+  function showToast(msg, ms = 1600) {
     toastEl.textContent = msg;
     toastEl.classList.add('visible');
     clearTimeout(toastTimer);
@@ -217,7 +164,12 @@
     };
   }
 
-  // --- Popovers Management ---
+  // Prevent native iOS Safari pinch-zoom gesture
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
+    document.addEventListener(evtName, (evt) => evt.preventDefault(), { passive: false });
+  });
+
+  // --- Popovers ---
   function closeAllPopovers() {
     menuPopover.classList.add('hidden');
     toolPopover.classList.add('hidden');
@@ -236,7 +188,7 @@
     );
   }
 
-  // --- Viewport Fit & Transform ---
+  // --- Viewport Fit & Transform (Maximized Image Area) ---
   function applyTransform() {
     canvasTransform.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`;
     const relZoom = view.scale / view.fitScale;
@@ -249,17 +201,14 @@
 
   function fitToScreen() {
     const rect = stage.getBoundingClientRect();
-    const padX = 14;
-    const padTop = 62;
-    const padBottom = 86;
-    const availW = Math.max(200, rect.width - padX * 2);
-    const availH = Math.max(200, rect.height - padTop - padBottom);
+    const availW = Math.max(200, rect.width);
+    const availH = Math.max(200, rect.height);
     const scale = Math.min(availW / state.canvasWidth, availH / state.canvasHeight);
 
     view.fitScale = scale;
     view.scale = scale;
     view.fitX = (rect.width - state.canvasWidth * scale) / 2;
-    view.fitY = padTop + (availH - state.canvasHeight * scale) / 2;
+    view.fitY = (rect.height - state.canvasHeight * scale) / 2;
     view.x = view.fitX;
     view.y = view.fitY;
     applyTransform();
@@ -290,8 +239,8 @@
     btnUndo.disabled = state.historyIndex <= 0;
   }
 
-  function undo() {
-    if (state.historyIndex <= 0) return;
+  function undo(feedbackText) {
+    if (state.historyIndex <= 0) return false;
     state.historyIndex -= 1;
     const snap = state.history[state.historyIndex];
     paintCtx.putImageData(snap.imageData, 0, 0);
@@ -302,6 +251,9 @@
     }
     renderStickers();
     btnUndo.disabled = state.historyIndex <= 0;
+    if (navigator.vibrate) navigator.vibrate(12);
+    if (feedbackText) showToast(feedbackText, 1000);
+    return true;
   }
 
   // --- Color Slots (5 Swatches + Long Press to Change) ---
@@ -358,7 +310,6 @@
       btn.addEventListener('pointercancel', () => endPress(false));
       btn.addEventListener('pointerleave', () => endPress(false));
 
-      // Desktop right-click shortcut to change color slot
       btn.addEventListener('contextmenu', (evt) => {
         evt.preventDefault();
         openColorSlotPicker(idx);
@@ -425,7 +376,7 @@
     if (toolName !== 'eraser') {
       state.lastDrawTool = toolName;
     }
-    activeToolIcon.textContent = TOOL_ICONS[toolName] || '🖍️';
+    activeToolIcon.innerHTML = TOOL_ICONS[toolName] || TOOL_ICONS.marker;
     toolRow.querySelectorAll('.tool-item').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tool === toolName);
     });
@@ -435,7 +386,18 @@
     if (closeMenu) closeAllPopovers();
   }
 
-  // --- Line-Art Extraction & Page Loading ---
+  // --- Line-Art Layer & Image Loading ---
+  function updateLineArtLayerOrder() {
+    if (state.protectLines) {
+      paintCanvas.style.zIndex = '1';
+      lineArtCanvas.style.zIndex = '2';
+    } else {
+      lineArtCanvas.style.zIndex = '1';
+      paintCanvas.style.zIndex = '2';
+    }
+    stickerLayer.style.zIndex = '3';
+  }
+
   function extractLineArt(img, width, height) {
     const temp = document.createElement('canvas');
     temp.width = width;
@@ -495,7 +457,6 @@
 
     state.sourceImage = img;
     setupPageDimensions(width, height);
-
     paintCtx.clearRect(0, 0, width, height);
 
     extractLineArt(img, width, height);
@@ -505,7 +466,6 @@
     selectSticker(null);
     renderStickers();
 
-    // Auto-hide upload splash and menu immediately, and auto-scale to fit
     uploadSplash.classList.add('hidden');
     closeAllPopovers();
     fitToScreen();
@@ -513,37 +473,6 @@
     state.history = [];
     state.historyIndex = -1;
     pushHistory();
-  }
-
-  function loadSamplePage(key) {
-    if (key === 'blank') {
-      state.sourceImage = null;
-      setupPageDimensions(1000, 1200);
-      paintCtx.clearRect(0, 0, 1000, 1200);
-      lineCtx.clearRect(0, 0, 1000, 1200);
-      updateLineArtLayerOrder();
-      state.stickers = [];
-      selectSticker(null);
-      renderStickers();
-      uploadSplash.classList.add('hidden');
-      closeAllPopovers();
-      fitToScreen();
-      state.history = [];
-      state.historyIndex = -1;
-      pushHistory();
-      return;
-    }
-
-    const svg = SAMPLE_PAGES[key];
-    if (!svg) return;
-    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      loadImageToStage(img);
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
   }
 
   function handlePageFile(file) {
@@ -580,7 +509,7 @@
   function drawStrokeSegment(from, to) {
     const tool = state.tool;
     const size = state.brushSize;
-    const color = tool === 'eraser' ? '#ffffff' : currentColor();
+    const color = currentColor();
 
     if (tool === 'marker' || tool === 'eraser') {
       paintCtx.save();
@@ -746,13 +675,50 @@
     return true;
   }
 
-  // --- Unified Multi-Touch Stage Handling (Draw + Pinch-to-Zoom + Pan) ---
-  function beginPinch() {
-    // Cancel any accidental single-finger stroke started right before 2nd finger landed
+  // --- Deferred Stroke Helpers (prevents accidental marks before 2nd finger lands) ---
+  function commitPendingStroke() {
+    if (!state.pendingStroke) return;
+    clearTimeout(state.pendingStrokeTimer);
+    state.pendingStrokeTimer = null;
+
+    const ps = state.pendingStroke;
+    state.pendingStroke = null;
+    state.isDrawing = true;
+    state.drawingPointerId = ps.pointerId;
+    state.strokeStartTime = ps.startTime;
+    state.strokeMovedDist = 0;
+    state.preStrokeImageData = paintCtx.getImageData(0, 0, state.canvasWidth, state.canvasHeight);
+
+    const pts = ps.points;
+    if (pts.length === 1) {
+      drawStrokeSegment(pts[0], { x: pts[0].x + 0.1, y: pts[0].y + 0.1 });
+      state.lastPoint = pts[0];
+    } else {
+      for (let i = 1; i < pts.length; i++) {
+        drawStrokeSegment(pts[i - 1], pts[i]);
+        state.strokeMovedDist += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      }
+      state.lastPoint = pts[pts.length - 1];
+    }
+
+    clearTimeout(state.chromeFadeTimer);
+    state.chromeFadeTimer = setTimeout(() => {
+      if (state.isDrawing) appShell.classList.add('is-drawing');
+    }, 90);
+  }
+
+  function cancelActiveToolForGesture() {
+    state.bucketPending = null;
+    if (state.pendingStrokeTimer) {
+      clearTimeout(state.pendingStrokeTimer);
+      state.pendingStrokeTimer = null;
+    }
+    state.pendingStroke = null;
+
     if (state.isDrawing) {
       clearTimeout(state.chromeFadeTimer);
       appShell.classList.remove('is-drawing');
-      if (state.preStrokeImageData && (performance.now() - state.strokeStartTime < 280 || state.strokeMovedDist < 36)) {
+      if (state.preStrokeImageData && (performance.now() - state.strokeStartTime < 340 || state.strokeMovedDist < 42)) {
         paintCtx.putImageData(state.preStrokeImageData, 0, 0);
       } else {
         pushHistory();
@@ -762,6 +728,10 @@
       state.lastPoint = null;
       state.preStrokeImageData = null;
     }
+  }
+
+  function beginPinch() {
+    cancelActiveToolForGesture();
 
     const pts = Array.from(activePointers.values());
     if (pts.length < 2) return;
@@ -773,67 +743,99 @@
       startMidY: (p1.y + p2.y) / 2,
       startScale: view.scale,
       startViewX: view.x,
-      startViewY: view.y
+      startViewY: view.y,
+      maxScaleRatioDelta: 0
     };
   }
 
+  // --- Unified Multi-Touch Stage Handling (Draw + Pinch-Zoom + 2-Finger Undo + 3-Finger Clean View) ---
   stage.addEventListener('pointerdown', (evt) => {
-    // Ignore clicks on splash overlay or stickers (stickers handle their own drag)
     if (!uploadSplash.classList.contains('hidden')) return;
     if (evt.target.closest('.sticker-item')) return;
     if (evt.button !== 0 && evt.pointerType === 'mouse') return;
 
-    // Close open popovers on first tap without leaving a paint mark
     if (anyPopoverOpen()) {
       closeAllPopovers();
       return;
     }
 
-    // Deselect selected sticker cleanly without painting
     if (state.selectedStickerId != null) {
       selectSticker(null);
       return;
     }
 
-    stage.setPointerCapture(evt.pointerId);
-    activePointers.set(evt.pointerId, { x: evt.clientX, y: evt.clientY });
+    try {
+      stage.setPointerCapture(evt.pointerId);
+    } catch (_) {}
 
-    if (activePointers.size === 2) {
+    activePointers.set(evt.pointerId, { x: evt.clientX, y: evt.clientY });
+    multiTouchStartOrigins.set(evt.pointerId, { x: evt.clientX, y: evt.clientY });
+
+    if (activePointers.size === 1) {
+      gestureHadMultiTouch = false;
+      maxSimultaneousPointers = 1;
+      multiTouchMaxMove = 0;
+    } else {
+      if (!gestureHadMultiTouch) {
+        multiTouchStartTime = performance.now();
+        multiTouchMaxMove = 0;
+      }
+      gestureHadMultiTouch = true;
+      maxSimultaneousPointers = Math.max(maxSimultaneousPointers, activePointers.size);
       beginPinch();
       return;
     }
-
-    if (activePointers.size > 2) return;
 
     const pt = clientToCanvas(evt.clientX, evt.clientY);
     if (pt.x < 0 || pt.y < 0 || pt.x > state.canvasWidth || pt.y > state.canvasHeight) {
       return;
     }
 
+    // Paint Bucket waits for clean single-finger tap on pointerup (never triggers on pinch!)
     if (state.tool === 'bucket') {
-      const changed = floodFill(pt.x, pt.y, currentColor());
-      if (changed) pushHistory();
+      state.bucketPending = {
+        pointerId: evt.pointerId,
+        clientX: evt.clientX,
+        clientY: evt.clientY,
+        canvasPt: pt
+      };
       return;
     }
 
-    state.isDrawing = true;
-    state.drawingPointerId = evt.pointerId;
-    state.lastPoint = pt;
-    state.strokeStartTime = performance.now();
-    state.strokeMovedDist = 0;
-    state.preStrokeImageData = paintCtx.getImageData(0, 0, state.canvasWidth, state.canvasHeight);
-
-    drawStrokeSegment(pt, { x: pt.x + 0.1, y: pt.y + 0.1 });
-
-    clearTimeout(state.chromeFadeTimer);
-    state.chromeFadeTimer = setTimeout(() => {
-      if (state.isDrawing) appShell.classList.add('is-drawing');
-    }, 110);
+    // Defer brush/marker/crayon/eraser by ~55ms on touch so 2nd finger can land cleanly for pinch
+    const deferMs = evt.pointerType === 'mouse' ? 0 : 55;
+    state.pendingStroke = {
+      pointerId: evt.pointerId,
+      startTime: performance.now(),
+      points: [pt]
+    };
+    if (deferMs === 0) {
+      commitPendingStroke();
+    } else {
+      clearTimeout(state.pendingStrokeTimer);
+      state.pendingStrokeTimer = setTimeout(() => {
+        if (!gestureHadMultiTouch && activePointers.size === 1) {
+          commitPendingStroke();
+        }
+      }, deferMs);
+    }
   });
 
   stage.addEventListener('pointermove', (evt) => {
     if (!activePointers.has(evt.pointerId)) return;
     activePointers.set(evt.pointerId, { x: evt.clientX, y: evt.clientY });
+
+    const origin = multiTouchStartOrigins.get(evt.pointerId);
+    if (origin) {
+      const moved = Math.hypot(evt.clientX - origin.x, evt.clientY - origin.y);
+      if (moved > multiTouchMaxMove) multiTouchMaxMove = moved;
+    }
+
+    // Cancel pending bucket tap if finger drags
+    if (state.bucketPending && evt.pointerId === state.bucketPending.pointerId) {
+      const d = Math.hypot(evt.clientX - state.bucketPending.clientX, evt.clientY - state.bucketPending.clientY);
+      if (d > 14) state.bucketPending = null;
+    }
 
     if (pinchState && activePointers.size >= 2) {
       const pts = Array.from(activePointers.values());
@@ -843,9 +845,12 @@
       const curMidX = (p1.x + p2.x) / 2;
       const curMidY = (p1.y + p2.y) / 2;
 
+      const ratio = curDist / pinchState.startDist;
+      pinchState.maxScaleRatioDelta = Math.max(pinchState.maxScaleRatioDelta, Math.abs(ratio - 1));
+
       const minScale = view.fitScale * 0.85;
-      const maxScale = view.fitScale * 5.5;
-      const nextScale = Math.max(minScale, Math.min(maxScale, pinchState.startScale * (curDist / pinchState.startDist)));
+      const maxScale = view.fitScale * 6;
+      const nextScale = Math.max(minScale, Math.min(maxScale, pinchState.startScale * ratio));
 
       const rect = stage.getBoundingClientRect();
       const worldX = (pinchState.startMidX - rect.left - pinchState.startViewX) / pinchState.startScale;
@@ -855,6 +860,19 @@
       view.x = curMidX - rect.left - worldX * nextScale;
       view.y = curMidY - rect.top - worldY * nextScale;
       applyTransform();
+      return;
+    }
+
+    if (gestureHadMultiTouch) return;
+
+    if (state.pendingStroke && evt.pointerId === state.pendingStroke.pointerId) {
+      const pt = clientToCanvas(evt.clientX, evt.clientY);
+      state.pendingStroke.points.push(pt);
+      const first = state.pendingStroke.points[0];
+      const screenMove = Math.hypot(pt.x - first.x, pt.y - first.y) * view.scale;
+      if (screenMove > 10) {
+        commitPendingStroke();
+      }
       return;
     }
 
@@ -869,15 +887,69 @@
     }
   });
 
-  function handlePointerEnd(evt) {
-    activePointers.delete(evt.pointerId);
+  function toggleHideUi() {
+    const isHidden = appShell.classList.contains('ui-hidden');
+    if (isHidden) {
+      appShell.classList.remove('ui-hidden');
+      btnRestoreUi.classList.add('hidden');
+    } else {
+      closeAllPopovers();
+      selectSticker(null);
+      appShell.classList.add('ui-hidden');
+      btnRestoreUi.classList.remove('hidden');
+      showToast('Tap anywhere to show tools', 1200);
+    }
+  }
 
-    if (pinchState && activePointers.size < 2) {
-      pinchState = null;
-      if (view.scale <= view.fitScale * 1.04) {
-        fitToScreen();
+  function handlePointerEnd(evt) {
+    const wasMultiTouch = gestureHadMultiTouch;
+    const scaleDelta = pinchState ? pinchState.maxScaleRatioDelta : 0;
+
+    activePointers.delete(evt.pointerId);
+    multiTouchStartOrigins.delete(evt.pointerId);
+
+    if (wasMultiTouch) {
+      if (activePointers.size < 2) {
+        pinchState = null;
+      }
+      // All fingers lifted: evaluate tap gestures or snap zoom back to fit
+      if (activePointers.size === 0) {
+        const elapsed = performance.now() - multiTouchStartTime;
+        const wasQuickTap = elapsed < 300 && multiTouchMaxMove < 18 && scaleDelta < 0.08;
+
+        if (wasQuickTap && maxSimultaneousPointers === 2) {
+          undo('Undo');
+        } else if (wasQuickTap && maxSimultaneousPointers >= 3) {
+          toggleHideUi();
+        } else if (view.scale <= view.fitScale * 1.04) {
+          fitToScreen();
+        }
+        gestureHadMultiTouch = false;
+        maxSimultaneousPointers = 0;
       }
       return;
+    }
+
+    // Single-finger Paint Bucket tap completion
+    if (state.bucketPending && evt.pointerId === state.bucketPending.pointerId) {
+      const targetPt = state.bucketPending.canvasPt;
+      state.bucketPending = null;
+      if (evt.type === 'pointerup') {
+        const changed = floodFill(targetPt.x, targetPt.y, currentColor());
+        if (changed) pushHistory();
+      }
+      return;
+    }
+
+    // Single-finger quick tap with brush/marker/crayon/eraser
+    if (state.pendingStroke && evt.pointerId === state.pendingStroke.pointerId) {
+      if (evt.type === 'pointerup') {
+        commitPendingStroke();
+      } else {
+        clearTimeout(state.pendingStrokeTimer);
+        state.pendingStrokeTimer = null;
+        state.pendingStroke = null;
+      }
     }
 
     if (state.isDrawing && evt.pointerId === state.drawingPointerId) {
@@ -900,7 +972,7 @@
     evt.preventDefault();
     const factor = evt.deltaY < 0 ? 1.12 : 1 / 1.12;
     const minScale = view.fitScale * 0.9;
-    const maxScale = view.fitScale * 5.5;
+    const maxScale = view.fitScale * 6;
     const nextScale = Math.max(minScale, Math.min(maxScale, view.scale * factor));
     const rect = stage.getBoundingClientRect();
     const mx = evt.clientX - rect.left;
@@ -917,6 +989,85 @@
       applyTransform();
     }
   }, { passive: false });
+
+  // --- Shake to Undo (iOS Safari + Android) ---
+  let lastShakeTime = 0;
+  let lastAccel = null;
+  let shakeSpikeCount = 0;
+  let firstSpikeTime = 0;
+
+  function onDeviceMotion(evt) {
+    if (!state.shakeEnabled) return;
+    const acc = evt.accelerationIncludingGravity || evt.acceleration;
+    if (!acc || acc.x == null) return;
+
+    const now = performance.now();
+    if (now - lastShakeTime < 1000) {
+      lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+      return;
+    }
+
+    if (lastAccel) {
+      const delta =
+        Math.abs(acc.x - lastAccel.x) +
+        Math.abs(acc.y - lastAccel.y) +
+        Math.abs(acc.z - lastAccel.z);
+
+      if (delta > 26) {
+        if (now - firstSpikeTime > 500) {
+          shakeSpikeCount = 1;
+          firstSpikeTime = now;
+        } else {
+          shakeSpikeCount += 1;
+        }
+        if (shakeSpikeCount >= 2) {
+          shakeSpikeCount = 0;
+          lastShakeTime = now;
+          undo('Undo');
+        }
+      }
+    }
+    lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+  }
+
+  async function setShakeUndoEnabled(enable) {
+    if (!enable) {
+      state.shakeEnabled = false;
+      shakeUndoCheckbox.checked = false;
+      window.removeEventListener('devicemotion', onDeviceMotion);
+      return;
+    }
+
+    if (typeof DeviceMotionEvent === 'undefined') {
+      shakeUndoCheckbox.checked = false;
+      showToast('Motion sensor not available here');
+      return;
+    }
+
+    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+      try {
+        const res = await DeviceMotionEvent.requestPermission();
+        if (res !== 'granted') {
+          shakeUndoCheckbox.checked = false;
+          showToast('Motion permission was declined');
+          return;
+        }
+      } catch (_) {
+        shakeUndoCheckbox.checked = false;
+        showToast('Could not enable motion sensor');
+        return;
+      }
+    }
+
+    state.shakeEnabled = true;
+    shakeUndoCheckbox.checked = true;
+    window.addEventListener('devicemotion', onDeviceMotion);
+    showToast('Shake to undo enabled');
+  }
+
+  shakeUndoCheckbox.addEventListener('change', () => {
+    setShakeUndoEnabled(shakeUndoCheckbox.checked);
+  });
 
   // --- Stickers ---
   function buildStickerGrid() {
@@ -1072,7 +1223,7 @@
     closeAllPopovers();
   });
 
-  btnUndo.addEventListener('click', undo);
+  btnUndo.addEventListener('click', () => undo());
   btnResetZoom.addEventListener('click', fitToScreen);
 
   btnFit.addEventListener('click', () => {
@@ -1089,35 +1240,13 @@
     closeAllPopovers();
   });
 
-  function updateLineArtLayerOrder() {
-    if (state.protectLines) {
-      paintCanvas.style.zIndex = '1';
-      lineArtCanvas.style.zIndex = '2';
-    } else {
-      lineArtCanvas.style.zIndex = '1';
-      paintCanvas.style.zIndex = '2';
-    }
-    stickerLayer.style.zIndex = '3';
-  }
-
   protectLinesCheckbox.addEventListener('change', () => {
     state.protectLines = protectLinesCheckbox.checked;
     updateLineArtLayerOrder();
   });
 
-  // Hide UI completely for clean screenshots
-  btnHideUi.addEventListener('click', () => {
-    closeAllPopovers();
-    selectSticker(null);
-    appShell.classList.add('ui-hidden');
-    btnRestoreUi.classList.remove('hidden');
-    showToast('Tap anywhere to bring tools back', 1200);
-  });
-
-  btnRestoreUi.addEventListener('click', () => {
-    appShell.classList.remove('ui-hidden');
-    btnRestoreUi.classList.add('hidden');
-  });
+  btnHideUi.addEventListener('click', toggleHideUi);
+  btnRestoreUi.addEventListener('click', toggleHideUi);
 
   // Sticker Toolbar Actions
   document.getElementById('sticker-smaller').addEventListener('click', () => {
@@ -1159,7 +1288,7 @@
     pushHistory();
   });
 
-  // File Uploads & Samples
+  // File Uploads
   pageUpload.addEventListener('change', (evt) => {
     const file = evt.target.files?.[0];
     if (file) handlePageFile(file);
@@ -1189,10 +1318,6 @@
     evt.target.value = '';
   });
 
-  document.querySelectorAll('[data-sample]').forEach((btn) => {
-    btn.addEventListener('click', () => loadSamplePage(btn.dataset.sample));
-  });
-
   // Drag & Drop support
   stage.addEventListener('dragover', (evt) => {
     evt.preventDefault();
@@ -1212,7 +1337,7 @@
     if (file) handlePageFile(file);
   });
 
-  // Keyboard shortcuts (helpful on desktop)
+  // Keyboard shortcuts
   window.addEventListener('keydown', (evt) => {
     if ((evt.ctrlKey || evt.metaKey) && evt.key.toLowerCase() === 'z') {
       evt.preventDefault();

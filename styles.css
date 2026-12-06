@@ -1,16 +1,16 @@
 :root {
-  --bg: #f4f0e8;
+  --bg: #ffffff;
   --surface: rgba(255, 255, 255, 0.94);
   --surface-solid: #ffffff;
-  --surface-muted: #f4f1eb;
-  --border: rgba(44, 42, 41, 0.1);
-  --text: #252322;
-  --text-muted: #767068;
+  --surface-muted: #f4f4f5;
+  --border: rgba(0, 0, 0, 0.09);
+  --text: #1c1c1e;
+  --text-muted: #71717a;
   --primary: #4f6df5;
   --primary-hover: #3b58de;
   --danger: #e5484d;
-  --shadow: 0 8px 28px rgba(25, 20, 15, 0.14);
-  --shadow-sm: 0 3px 12px rgba(25, 20, 15, 0.1);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -51,9 +51,7 @@ html, body {
   inset: 0;
   overflow: hidden;
   touch-action: none;
-  background:
-    radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--bg);
+  background: #ffffff;
 }
 
 .canvas-transform {
@@ -67,8 +65,6 @@ html, body {
 .page-frame {
   position: relative;
   background: #ffffff;
-  border-radius: 6px;
-  box-shadow: 0 6px 26px rgba(32, 24, 16, 0.14);
   overflow: hidden;
 }
 
@@ -160,9 +156,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(244, 240, 232, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,14 +406,14 @@ html, body {
   border-radius: 50%;
   border: 1px solid transparent;
   background: var(--surface-muted);
-  font-size: 1.25rem;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .dock-btn:active {
@@ -429,6 +423,14 @@ html, body {
 .dock-btn.open {
   background: #eaf0ff;
   border-color: var(--primary);
+  color: var(--primary);
+}
+
+.icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
 }
 
 /* Popovers */
@@ -598,8 +600,12 @@ html, body {
 }
 
 .tool-icon {
-  font-size: 1.35rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
 }
 
 .size-strip {
@@ -730,15 +736,16 @@ html, body {
 }
 
 .mini-btn {
-  height: 34px;
-  min-width: 38px;
-  padding: 0 10px;
-  border-radius: 999px;
+  height: 36px;
+  width: 36px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface-muted);
   color: var(--text);
-  font-size: 0.84rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
