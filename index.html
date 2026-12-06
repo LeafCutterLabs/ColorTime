@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Time</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Color Time</h1>
+      </div>
+
+      <div class="topbar-center">
+        <label class="btn btn-primary" for="page-upload" title="Upload a coloring book picture">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Picture</span>
+        </label>
+        <input id="page-upload" type="file" accept="image/*,.svg" hidden />
+
+        <div class="sample-picker">
+          <label for="sample-select" class="sr-only">Starter coloring pages</label>
+          <select id="sample-select" class="select-input" title="Choose a starter coloring page">
+            <option value="butterfly">Page: Butterfly</option>
+            <option value="rocket">Page: Space Rocket</option>
+            <option value="dino">Page: Friendly Dino</option>
+            <option value="blank">Page: Blank Paper</option>
+          </select>
+        </div>
+
+        <label class="line-toggle" title="Keep black outlines on top so brushes stay inside the lines">
+          <input type="checkbox" id="protect-lines" checked />
+          <span>Protect Lines</span>
+        </label>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+
+        <div class="divider"></div>
+
+        <button id="btn-zoom-out" class="btn btn-icon" title="Zoom Out" aria-label="Zoom Out">−</button>
+        <span id="zoom-label" class="zoom-label" title="Click to reset zoom">100%</span>
+        <button id="btn-zoom-in" class="btn btn-icon" title="Zoom In" aria-label="Zoom In">+</button>
+
+        <div class="divider"></div>
+
+        <button id="btn-clear" class="btn btn-ghost" title="Clear all coloring and stickers">Clear</button>
+        <button id="btn-save" class="btn btn-accent" title="Download your finished coloring page as PNG">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Save PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Tool Dock -->
+      <aside class="panel tools-panel" aria-label="Drawing tools">
+        <div class="panel-section">
+          <h2 class="panel-title">Tools</h2>
+          <div class="tool-grid" id="tool-grid">
+            <button class="tool-btn active" data-tool="marker" title="Marker — smooth solid color">
+              <span class="tool-emoji" aria-hidden="true">🖍️</span>
+              <span>Marker</span>
+            </button>
+            <button class="tool-btn" data-tool="brush" title="Paintbrush — soft painterly edge">
+              <span class="tool-emoji" aria-hidden="true">🖌️</span>
+              <span>Brush</span>
+            </button>
+            <button class="tool-btn" data-tool="crayon" title="Crayon — waxy paper texture">
+              <span class="tool-emoji" aria-hidden="true">✏️</span>
+              <span>Crayon</span>
+            </button>
+            <button class="tool-btn" data-tool="watercolor" title="Watercolor — soft translucent glaze">
+              <span class="tool-emoji" aria-hidden="true">💧</span>
+              <span>Water</span>
+            </button>
+            <button class="tool-btn" data-tool="sparkle" title="Sparkle Spray — fun dots & stars">
+              <span class="tool-emoji" aria-hidden="true">✨</span>
+              <span>Sparkle</span>
+            </button>
+            <button class="tool-btn" data-tool="bucket" title="Paint Bucket — tap inside any shape to fill">
+              <span class="tool-emoji" aria-hidden="true">🪣</span>
+              <span>Bucket</span>
+            </button>
+            <button class="tool-btn" data-tool="eraser" title="Eraser — clears paint without erasing outlines">
+              <span class="tool-emoji" aria-hidden="true">🧽</span>
+              <span>Eraser</span>
+            </button>
+            <button class="tool-btn" data-tool="sticker" title="Stickers — select & move stickers on the page">
+              <span class="tool-emoji" aria-hidden="true">⭐</span>
+              <span>Select</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="size-header">
+            <h2 class="panel-title">Brush Size</h2>
+            <span id="size-value" class="size-value">20px</span>
+          </div>
+          <div class="size-preview-wrap">
+            <div id="size-preview" class="size-preview"></div>
+          </div>
+          <input id="brush-size" type="range" min="4" max="80" value="20" class="slider" />
+          <div class="size-presets">
+            <button class="pill-btn" data-size="8">S</button>
+            <button class="pill-btn active" data-size="20">M</button>
+            <button class="pill-btn" data-size="40">L</button>
+            <button class="pill-btn" data-size="64">XL</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Canvas Stage -->
+      <section class="stage-wrap" id="stage-wrap" aria-label="Coloring canvas">
+        <div class="drop-overlay" id="drop-overlay">
+          <div class="drop-card">Drop your coloring page here!</div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="page-frame" id="page-frame">
+            <canvas id="paint-canvas"></canvas>
+            <canvas id="lineart-canvas"></canvas>
+            <div id="sticker-layer" class="sticker-layer"></div>
+          </div>
+        </div>
+
+        <!-- Floating Sticker Controls (shown when a sticker is selected) -->
+        <div id="sticker-bar" class="sticker-bar hidden" role="toolbar" aria-label="Selected sticker controls">
+          <button id="sticker-smaller" class="btn btn-sm" title="Make sticker smaller">A−</button>
+          <button id="sticker-bigger" class="btn btn-sm" title="Make sticker bigger">A+</button>
+          <button id="sticker-rotate-left" class="btn btn-sm" title="Rotate left">↺</button>
+          <button id="sticker-rotate-right" class="btn btn-sm" title="Rotate right">↻</button>
+          <button id="sticker-duplicate" class="btn btn-sm" title="Duplicate sticker">Copy</button>
+          <button id="sticker-delete" class="btn btn-sm btn-danger" title="Delete sticker">Delete</button>
+        </div>
+      </section>
+
+      <!-- Right Palette & Stickers Dock -->
+      <aside class="panel right-panel" aria-label="Colors and stickers">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="colors">Colors</button>
+          <button class="tab-btn" data-tab="stickers">Stickers</button>
+        </div>
+
+        <!-- Colors Tab -->
+        <div id="tab-colors" class="tab-content active">
+          <div class="active-color-row">
+            <div id="active-color-swatch" class="active-swatch"></div>
+            <label class="custom-color-btn" for="custom-color">
+              <span>Custom Color</span>
+              <input id="custom-color" type="color" value="#ff595e" />
+            </label>
+          </div>
+          <div id="color-grid" class="color-grid" role="list"></div>
+        </div>
+
+        <!-- Stickers Tab -->
+        <div id="tab-stickers" class="tab-content">
+          <p class="helper-text">Tap a sticker to drop it on your page, then drag, resize, or rotate it.</p>
+          <div id="sticker-grid" class="sticker-grid"></div>
+          <label class="btn btn-ghost full-width" for="sticker-upload">
+            + Upload Custom Sticker
+          </label>
+          <input id="sticker-upload" type="file" accept="image/*,.svg" hidden />
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
