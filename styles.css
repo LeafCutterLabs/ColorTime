@@ -122,6 +122,11 @@ html, body {
   display: block;
 }
 
+.sticker-item.flipped img,
+.sticker-item.flipped svg.sticker-svg {
+  transform: scaleX(-1);
+}
+
 .sticker-handle {
   position: absolute;
   width: 28px;
@@ -142,8 +147,8 @@ html, body {
 }
 
 .sticker-resize-handle {
-  right: -12px;
-  bottom: -12px;
+  right: -13px;
+  bottom: -13px;
   cursor: grab;
 }
 
@@ -152,13 +157,40 @@ html, body {
 }
 
 .sticker-copy-handle {
-  right: -12px;
-  top: -12px;
+  right: -13px;
+  top: -13px;
   cursor: pointer;
 }
 
 .sticker-copy-handle:active {
   background: #eaf0ff;
+}
+
+.sticker-delete-handle {
+  left: -13px;
+  top: -13px;
+  color: var(--danger);
+  border-color: var(--danger);
+  cursor: pointer;
+}
+
+.sticker-delete-handle:active {
+  background: #fff1f2;
+}
+
+.sticker-mirror-handle {
+  left: -13px;
+  bottom: -13px;
+  cursor: pointer;
+}
+
+.sticker-mirror-handle:active {
+  background: #eaf0ff;
+}
+
+.sticker-item.flipped .sticker-mirror-handle {
+  background: var(--primary);
+  color: #ffffff;
 }
 
 /* Auto-fade UI chrome smoothly while drawing */

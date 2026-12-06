@@ -1227,7 +1227,8 @@
       x: Math.round(x),
       y: Math.round(y),
       size: Math.round(Math.min(state.canvasWidth, state.canvasHeight) * 0.17),
-      rotation: 0
+      rotation: 0,
+      flipX: false
     };
     state.stickers.push(sticker);
     closeAllPopovers();
@@ -1279,7 +1280,7 @@
       const isSelected = sticker.id === state.selectedStickerId;
       const box = getStickerBox(sticker);
       const el = document.createElement('div');
-      el.className = 'sticker-item' + (isSelected ? ' selected' : '');
+      el.className = 'sticker-item' + (isSelected ? ' selected' : '') + (sticker.flipX ? ' flipped' : '');
       el.style.width = `${box.w}px`;
       el.style.height = `${box.h}px`;
       el.style.left = `${sticker.x - box.w / 2}px`;
@@ -1298,7 +1299,23 @@
       }
 
       if (isSelected) {
-        // Top-right handle: Duplicate sticker with exact same size & rotation
+        // Top-left handle: Delete sticker
+        const deleteHandle = document.createElement('button');
+        deleteHandle.type = 'button';
+        deleteHandle.className = 'sticker-handle sticker-delete-handle';
+        deleteHandle.setAttribute('aria-label', 'Delete sticker');
+        deleteHandle.title = 'Delete';
+        deleteHandle.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`;
+        deleteHandle.addEventListener('pointerdown', (evt) => {
+          evt.stopPropagation();
+          evt.preventDefault();
+          state.stickers = state.stickers.filter((s) => s.id !== sticker.id);
+          selectSticker(null);
+          pushHistory();
+        });
+        el.appendChild(deleteHandle);
+
+        // Top-right handle: Duplicate sticker with exact same size, rotation, and flip
         const copyHandle = document.createElement('button');
         copyHandle.type = 'button';
         copyHandle.className = 'sticker-handle sticker-copy-handle';
@@ -1311,6 +1328,22 @@
           duplicateSticker(sticker);
         });
         el.appendChild(copyHandle);
+
+        // Bottom-left handle: Mirror (Flip Horizontal)
+        const mirrorHandle = document.createElement('button');
+        mirrorHandle.type = 'button';
+        mirrorHandle.className = 'sticker-handle sticker-mirror-handle';
+        mirrorHandle.setAttribute('aria-label', 'Mirror sticker');
+        mirrorHandle.title = 'Mirror';
+        mirrorHandle.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2.5 2.5"/><polygon points="9,7 3,12 9,17" fill="currentColor" stroke="none"/><polygon points="15,7 21,12 15,17"/></svg>`;
+        mirrorHandle.addEventListener('pointerdown', (evt) => {
+          evt.stopPropagation();
+          evt.preventDefault();
+          sticker.flipX = !sticker.flipX;
+          el.classList.toggle('flipped', sticker.flipX);
+          pushHistory();
+        });
+        el.appendChild(mirrorHandle);
 
         // Bottom-right handle: Freeform resize + rotate (with gentle ±4° snap to flat 0°/90°/180°/270°)
         const handle = document.createElement('div');
